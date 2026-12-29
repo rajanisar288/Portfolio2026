@@ -35,9 +35,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${robotoMono.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="antialiased bg-[#DCDCDC] text-[#0D0D0D] font-sans">
+      <body
+        suppressHydrationWarning
+        className="antialiased bg-[#DCDCDC] text-[#0D0D0D] font-sans"
+      >
         {children}
       </body>
     </html>

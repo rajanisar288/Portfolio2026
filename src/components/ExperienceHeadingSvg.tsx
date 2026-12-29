@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -10,6 +10,7 @@ if (typeof window !== "undefined") {
 
 interface ExperienceHeadingSvgProps {
   subtitle?: string;
+  autoPlay?: boolean;
 }
 
 const SCRIPT_STROKES = [
@@ -37,8 +38,10 @@ const SCRIPT_STROKES = [
 
 export function ExperienceHeadingSvg({
   subtitle = "CAREER JOURNEY · JUN 2021 — OCT 2025",
+  autoPlay = false,
 }: ExperienceHeadingSvgProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const filterId = `exp-brush-${useId().replace(/:/g, "")}`;
 
   useEffect(() => {
     const el = containerRef.current;
@@ -66,20 +69,24 @@ export function ExperienceHeadingSvg({
       gsap.set(rightLetters, { x: 28, opacity: 0 });
       gsap.set(subEl, { y: 12, opacity: 0, letterSpacing: "0.42em" });
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: el,
-          start: "top 90%",
-          end: "top 22%",
-          scrub: 0.7,
-        },
-      });
+      const tl = gsap.timeline(
+        autoPlay
+          ? { delay: 0.12 }
+          : {
+              scrollTrigger: {
+                trigger: el,
+                start: "top 90%",
+                end: "top 22%",
+                scrub: 0.7,
+              },
+            }
+      );
 
       // Heavy black EX & CE slide smoothly into anchor positions
-      tl.to(leftLetters, { x: 0, opacity: 1, duration: 0.32, ease: "power2.out" }, 0);
-      tl.to(rightLetters, { x: 0, opacity: 1, duration: 0.32, ease: "power2.out" }, 0.04);
+      tl.to(leftLetters, { x: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, 0);
+      tl.to(rightLetters, { x: 0, opacity: 1, duration: 0.34, ease: "power2.out" }, 0.04);
 
-      // Calligraphic crimson brush strokes draw sequentially left-to-right on scroll!
+      // Calligraphic crimson brush strokes draw sequentially left-to-right!
       paths.forEach((path, idx) => {
         tl.to(
           path,
@@ -107,7 +114,7 @@ export function ExperienceHeadingSvg({
     }, el);
 
     return () => ctx.revert();
-  }, []);
+  }, [autoPlay]);
 
   return (
     <div
@@ -123,7 +130,7 @@ export function ExperienceHeadingSvg({
       >
         <defs>
           {/* Organic hand-brushed ink texture filter matching the reference script */}
-          <filter id="crimson-brush-texture" x="-10%" y="-10%" width="120%" height="120%">
+          <filter id={filterId} x="-10%" y="-10%" width="120%" height="120%">
             <feTurbulence
               type="fractalNoise"
               baseFrequency="0.16"
@@ -176,7 +183,7 @@ export function ExperienceHeadingSvg({
         </g>
 
         {/* Overlapping Hand-Drawn Crimson Brush Script: perien (animates stroke-by-stroke on scroll!) */}
-        <g filter="url(#crimson-brush-texture)">
+        <g filter={`url(#${filterId})`}>
           {SCRIPT_STROKES.map((stroke) => (
             <path
               key={stroke.id}

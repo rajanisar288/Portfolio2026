@@ -37,11 +37,10 @@ export interface ProjectItem {
   title: string;
   year: string;
   category: string;
-  language: string;
+  platform: "web" | "mobile";
   description: string;
-  repoUrl: string;
-  liveUrl?: string;
-  tags: string[];
+  features: string[];
+  stack: string[];
 }
 
 export interface EducationItem {
@@ -413,85 +412,139 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
 
 export const SELECTED_PROJECTS: ProjectItem[] = [
   {
-    id: "updeck",
-    title: "UpDeck",
-    year: "2026",
-    category: "Web Platform · Live Deployment",
-    language: "TypeScript",
+    id: "ai-agents-codegen",
+    title: "AI Code-Gen & Voice-to-Action Agents",
+    year: "2024 — 2025",
+    category: "AI Systems · NDA / Private",
+    platform: "web",
     description:
-      "Modern TypeScript web platform engineered with crisp modular architecture, responsive motion flows, and production Vercel deployment.",
-    repoUrl: "https://github.com/rajanisar288/updeck",
-    liveUrl: "https://updeck-rouge.vercel.app",
-    tags: ["TypeScript", "Next.js", "Tailwind", "Vercel"],
+      "Architected intelligent automation pipelines, code generation libraries, and voice-driven AI agents built for speed and reliability.",
+    features: [
+      "Modular code generation libraries & schema-driven output pipelines",
+      "Voice-to-action AI agent workflows with live command execution",
+      "Intelligent multi-step task automation & resilient error handling",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "NestJS", "Node.js", "AI Agents", "RESTful APIs"],
   },
   {
-    id: "vetllama",
-    title: "VetLlama Customer",
-    year: "2026",
-    category: "Client Portal · Healthcare SaaS",
-    language: "TypeScript",
+    id: "creative-web-studio",
+    title: "Interactive Photoshop-Style Web Studio",
+    year: "2024 — 2025",
+    category: "High-Performance UI · NDA / Private",
+    platform: "web",
     description:
-      "Customer-facing veterinary booking and care management portal focused on clarity, fast workflows, and intuitive mobile-first UX.",
-    repoUrl: "https://github.com/rajanisar288/vetllama-customer",
-    liveUrl: "https://vetllama-customer.vercel.app",
-    tags: ["TypeScript", "React", "Portal UX", "Live"],
+      "Contributed to desktop-caliber interactive creative web tools engineered for smooth canvas manipulation and responsive state updates.",
+    features: [
+      "Interactive layer controls, tool panels & real-time visual previews",
+      "High-FPS rendering optimizations for complex browser workflows",
+      "Clean, modular component architecture across Angular, React & Next.js",
+    ],
+    stack: ["Angular", "React", "Next.js", "TypeScript", "Tailwind", "SASS"],
   },
   {
-    id: "billgoose",
-    title: "BillGoose v2",
-    year: "2026",
-    category: "Billing & Switching Engine",
-    language: "TypeScript",
+    id: "geospatial-mapping",
+    title: "Multi-Layer Geospatial Mapping Suite",
+    year: "2024 — 2025",
+    category: "Geospatial Tech · NDA / Private",
+    platform: "web",
     description:
-      "Second-generation switch and billing management interface streamlined for fast comparison flows and clean financial data clarity.",
-    repoUrl: "https://github.com/rajanisar288/BillGoose-",
-    liveUrl: "https://test-billgooose.vercel.app",
-    tags: ["TypeScript", "FinTech UI", "Switch v2"],
+      "Engineered interactive multi-layer map visualization tools enabling teams to inspect, filter, and interact with spatial data layers.",
+    features: [
+      "Mapbox integration with custom multi-layer toggleable overlays",
+      "Interactive markers, boundaries & dynamic viewport filtering",
+      "Responsive map controls paired with real-time API data feeds",
+    ],
+    stack: ["Mapbox", "React", "Next.js", "TypeScript", "Tailwind", "RESTful APIs"],
   },
   {
-    id: "sindh-culture",
-    title: "Sindh Culture",
-    year: "2026",
-    category: "Editorial Heritage Showcase",
-    language: "TypeScript",
+    id: "ecommerce-stripe",
+    title: "E-Commerce & Stripe Payment Platform",
+    year: "2024 — 2025",
+    category: "Commerce & Payments · NDA / Private",
+    platform: "web",
     description:
-      "Interactive digital tribute celebrating Sindhi heritage, typography, art, and cultural storytelling crafted in modern TypeScript.",
-    repoUrl: "https://github.com/rajanisar288/sindh-culture",
-    tags: ["TypeScript", "Editorial", "Storytelling"],
+      "Built full-stack e-commerce flows with secure payment processing, webhook synchronization, and clean customer checkout ergonomics.",
+    features: [
+      "Stripe checkout integration, billing states & webhook handling",
+      "Responsive product catalog, cart persistence & order tracking",
+      "Scalable Node.js APIs backed by MongoDB, Redis & Prisma ORM",
+    ],
+    stack: ["Next.js", "NestJS", "Node.js", "Stripe", "MongoDB", "Redis", "Prisma ORM"],
   },
   {
-    id: "trax",
-    title: "Trax Logistics UI",
-    year: "2026",
-    category: "Tracking & Operations",
-    language: "TypeScript",
+    id: "project-management-suite",
+    title: "Real-Time Project Management Tool",
+    year: "2022",
+    category: "Team Collaboration · NDA / Private",
+    platform: "web",
     description:
-      "Interactive parcel tracking and dispatch interface engineered for real-time status clarity and clean operational workflows.",
-    repoUrl: "https://github.com/rajanisar288/trax-test",
-    liveUrl: "https://trax-test-xi.vercel.app",
-    tags: ["TypeScript", "Real-Time UI", "Vercel"],
+      "Developed and maintained an enterprise Angular task tracking and team collaboration suite with live reactive state updates.",
+    features: [
+      "Interactive task tracking boards & high-density DevExtreme data grids",
+      "Real-time collaborative updates powered by RxJS streams",
+      "Maintainable responsive UI built with Angular Material, Bootstrap & SASS",
+    ],
+    stack: ["Angular", "TypeScript", "Angular Material", "DevExtreme", "RxJS", "SASS"],
   },
   {
-    id: "workivlab",
-    title: "WorkivLab Pro",
-    year: "2025",
-    category: "Pro Web Application",
-    language: "TypeScript",
+    id: "iot-farm-telemetry",
+    title: "Real-Time IoT Farm Telemetry & Analytics",
+    year: "2021 — 2022",
+    category: "Live Data Visualization · NDA / Private",
+    platform: "web",
     description:
-      "Professional-grade workspace application architected for scalable team operations and responsive cross-device ergonomics.",
-    repoUrl: "https://github.com/rajanisar288/workivlab",
-    tags: ["TypeScript", "Architecture", "Pro App"],
+      "Contributed to a next-gen data-driven farm management platform turning live sensor streams into early detection and loss prevention.",
+    features: [
+      "Live data visualization dashboards for real-time operational insights",
+      "Early anomaly detection & predictive loss-prevention indicators",
+      "Responsive Angular & Bootstrap components wired to WebSocket feeds",
+    ],
+    stack: ["Angular", "TypeScript", "WebSocket", "RxJS", "Bootstrap", "RESTful APIs"],
   },
   {
-    id: "currency-server",
-    title: "Currency App Server",
-    year: "2025",
-    category: "Backend API · Node & TS",
-    language: "TypeScript",
+    id: "voice-cart-mobile",
+    title: "Voice-Controlled Mobile Ordering App",
+    year: "2024 — 2025",
+    category: "Mobile AI Commerce · NDA / Private",
+    platform: "mobile",
     description:
-      "Cleanly structured TypeScript backend service for real-time currency exchange calculations, validation, and resilient API responses.",
-    repoUrl: "https://github.com/rajanisar288/currrency-app-server",
-    tags: ["TypeScript", "Node.js", "REST API"],
+      "Cross-platform mobile commerce experience where shoppers speak naturally to add items straight into their cart via NLP & AI agents.",
+    features: [
+      "Hands-free voice-to-cart ordering powered by NLP intent extraction",
+      "Instant cart synchronization, Stripe checkout & live order status",
+      "Smooth native-feel gesture navigation built in React Native & TypeScript",
+    ],
+    stack: ["React Native", "TypeScript", "AI Agents", "NestJS", "Stripe", "Redis"],
+  },
+  {
+    id: "ionic-field-geo-app",
+    title: "Hybrid Field Operations & Map App",
+    year: "2023 — 2024",
+    category: "Hybrid Mobile · NDA / Private",
+    platform: "mobile",
+    description:
+      "Built a hybrid iOS & Android field operations app combining Angular, Ionic, and interactive Mapbox layers for on-site teams.",
+    features: [
+      "Interactive mobile Mapbox overlays with offline-friendly state sync",
+      "Reusable Ionic + Angular component library with fluid native transitions",
+      "Real-time task check-ins connected to scalable Node.js REST APIs",
+    ],
+    stack: ["Ionic", "Angular", "TypeScript", "Mapbox", "Node.js", "MongoDB"],
+  },
+  {
+    id: "mobile-telemetry-companion",
+    title: "Live Telemetry & Alert Companion App",
+    year: "2022 — 2023",
+    category: "Mobile IoT Monitoring · NDA / Private",
+    platform: "mobile",
+    description:
+      "Real-time mobile monitoring app delivering instant anomaly alerts, live sensor feeds, and quick operational actions on the go.",
+    features: [
+      "Sub-second WebSocket telemetry feeds with threshold breach alerts",
+      "Touch-optimized KPI cards & historical trend sparklines",
+      "Reliable background sync backed by Node.js, Redis & RESTful APIs",
+    ],
+    stack: ["React Native", "TypeScript", "WebSocket", "Node.js", "Redis", "RESTful APIs"],
   },
 ];
 

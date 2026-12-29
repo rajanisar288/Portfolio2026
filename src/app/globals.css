@@ -135,3 +135,13 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #DC4C3A;
 }
+
+/* Hidden scroll utility for inner card scroll containers */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

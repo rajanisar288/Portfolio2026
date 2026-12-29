@@ -1,299 +1,542 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { PORTFOLIO_PROFILE } from "@/data/portfolio";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Layers, ListChecks } from "lucide-react";
+import { AboutHeadingSvg } from "./AboutHeadingSvg";
+import { SkillIcon } from "./SkillIcon";
 
 interface AboutBentoSectionProps {
   onExplore?: (id: string) => void;
+  inModal?: boolean;
 }
 
-/** Sculpted editorial crowned chess piece (crimson & obsidian) echoing the reference bento card */
-function CrownedChessSculpture() {
-  return (
-    <svg
-      viewBox="0 0 140 210"
-      fill="none"
-      className="h-44 sm:h-48 w-auto drop-shadow-[0_14px_24px_rgba(13,13,13,0.18)] select-none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="chess-body" x1="36" y1="60" x2="108" y2="195" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#2A2A2A" />
-          <stop offset="45%" stopColor="#141414" />
-          <stop offset="100%" stopColor="#090909" />
-        </linearGradient>
-        <linearGradient id="chess-crown" x1="48" y1="14" x2="96" y2="54" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#EE6A58" />
-          <stop offset="55%" stopColor="#DC4C3A" />
-          <stop offset="100%" stopColor="#A83223" />
-        </linearGradient>
-        <radialGradient id="chess-spec" cx="35%" cy="30%" r="55%">
-          <stop offset="0%" stopColor="#DCDCDC" stopOpacity="0.42" />
-          <stop offset="100%" stopColor="#DCDCDC" stopOpacity="0" />
-        </radialGradient>
-      </defs>
+type CategoryId = "frontend" | "backend" | "database" | "devops" | "ai";
+type FrontendTab = "all" | "web" | "mobile";
 
-      {/* Crimson Architectural Crown */}
-      <path
-        d="M52 52 L44 26 L60 36 L70 16 L80 36 L96 26 L88 52 Z"
-        fill="url(#chess-crown)"
-      />
-      <circle cx="70" cy="12" r="4" fill="#DC4C3A" />
-      <circle cx="44" cy="24" r="3" fill="#DC4C3A" />
-      <circle cx="96" cy="24" r="3" fill="#DC4C3A" />
-      <rect x="50" y="50" width="40" height="6" rx="3" fill="#B63626" />
-
-      {/* Chess Pawn Head Sphere */}
-      <circle cx="70" cy="76" r="22" fill="url(#chess-body)" />
-      <circle cx="70" cy="76" r="22" fill="url(#chess-spec)" />
-
-      {/* Collar Ring */}
-      <rect x="46" y="96" width="48" height="9" rx="4.5" fill="#262626" />
-
-      {/* Sculpted Tapered Pedestal Body */}
-      <path
-        d="M54 105 C52 134, 42 158, 34 176 L106 176 C98 158, 88 134, 86 105 Z"
-        fill="url(#chess-body)"
-      />
-      {/* Subtle Specular Highlight along Left Edge */}
-      <path
-        d="M58 108 C56 134, 48 156, 42 172"
-        stroke="#DCDCDC"
-        strokeOpacity="0.22"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-
-      {/* Stepped Circular Base */}
-      <rect x="26" y="175" width="88" height="12" rx="6" fill="#1D1D1D" />
-      <rect x="20" y="186" width="100" height="14" rx="7" fill="#0D0D0D" />
-      <ellipse cx="70" cy="203" rx="48" ry="4" fill="#0D0D0D" fillOpacity="0.18" />
-    </svg>
-  );
+interface SkillBadgeItem {
+  name: string;
+  platform?: "web" | "mobile";
 }
 
-/** Crisp minimalist editorial engineering diagram visual for Card 1 top inset */
-function CraftArchitectureVisual() {
-  return (
-    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[18px] bg-[#D4D4D4]/70 p-5 border border-[#0D0D0D]/10">
-      <div className="flex items-center justify-between font-[family-name:var(--font-jetbrains-mono)] text-[9px] tracking-[0.18em] uppercase text-[#0D0D0D]/55">
-        <span>NISAR · ARCH</span>
-        <span className="inline-flex items-center gap-1 text-[#DC4C3A]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#DC4C3A]" />
-          2020–2026
-        </span>
-      </div>
-
-      {/* Sculptural Minimal Code & Layer Composition */}
-      <div className="my-auto flex flex-col items-center justify-center py-4">
-        <div className="relative flex h-32 w-32 items-center justify-center">
-          <div className="absolute inset-0 rounded-full border border-[#0D0D0D]/12" />
-          <div className="absolute inset-3 rounded-full border border-dashed border-[#DC4C3A]/45" />
-          <div className="relative flex h-20 w-20 flex-col items-center justify-center rounded-2xl bg-[#0D0D0D] text-[#DCDCDC] shadow-[0_18px_36px_rgba(13,13,13,0.22)]">
-            <span className="font-sans text-2xl font-black tracking-[-0.04em]">
-              NA
-            </span>
-            <span className="mt-0.5 h-1 w-6 rounded-full bg-[#DC4C3A]" />
-          </div>
-          {/* Orbiting Mini Stack Chips */}
-          <span className="absolute -top-1 right-1 rounded-full bg-[#DC4C3A] px-2 py-0.5 font-[family-name:var(--font-jetbrains-mono)] text-[8px] font-semibold text-[#DCDCDC] shadow-sm">
-            NEXT.JS
-          </span>
-          <span className="absolute -bottom-1 left-0 rounded-full bg-[#0D0D0D] px-2 py-0.5 font-[family-name:var(--font-jetbrains-mono)] text-[8px] font-semibold text-[#DCDCDC] shadow-sm">
-            ANGULAR
-          </span>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between border-t border-[#0D0D0D]/10 pt-3 font-[family-name:var(--font-roboto-mono)] text-[9px] tracking-[0.14em] uppercase text-[#0D0D0D]/55">
-        <span>{PORTFOLIO_PROFILE.githubStats.publicRepos} REPOS</span>
-        <span>3+ YEARS</span>
-      </div>
-    </div>
-  );
+interface PointItem {
+  text: string;
+  platform?: "web" | "mobile";
 }
 
-/** Sleek top header graphic for Card 2 (Collaboration & Production Systems) */
-function CollaborationBannerVisual() {
-  return (
-    <div className="relative h-32 sm:h-36 w-full overflow-hidden bg-[#121212] px-5 py-4 flex flex-col justify-between">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-35"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 75% 25%, #DC4C3A 0%, transparent 55%), linear-gradient(to right, rgba(220,220,220,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(220,220,220,0.08) 1px, transparent 1px)",
-          backgroundSize: "100% 100%, 24px 24px, 24px 24px",
-        }}
-      />
-      <div className="relative z-10 flex items-center justify-between font-[family-name:var(--font-jetbrains-mono)] text-[9px] tracking-[0.18em] uppercase text-[#DCDCDC]/70">
-        <span>PRODUCTION TEAMS</span>
-        <span className="text-[#DC4C3A]">LIVE · SCALED</span>
-      </div>
-      <div className="relative z-10 flex flex-wrap items-center gap-1.5">
-        {["Cipherslab LLC", "Crekey Solutions", "Poulta Inc."].map((co) => (
-          <span
-            key={co}
-            className="rounded-full border border-[#DCDCDC]/20 bg-[#DCDCDC]/10 px-2.5 py-1 font-[family-name:var(--font-roboto-mono)] text-[9px] font-medium text-[#DCDCDC] backdrop-blur-sm"
-          >
-            {co}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
+interface CategoryProfile {
+  id: CategoryId;
+  label: string;
+  heading: string;
+  description: string;
+  points: PointItem[];
+  skills: SkillBadgeItem[];
 }
 
-export function AboutBentoSection({ onExplore }: AboutBentoSectionProps) {
+const CATEGORIES: CategoryProfile[] = [
+  {
+    id: "frontend",
+    label: "Frontend",
+    heading: "Frontend Engineering",
+    description:
+      "Building responsive, high-FPS web & cross-platform mobile interfaces from Angular (v8–v22) and Next.js to 3D WebGL experiences.",
+    points: [
+      {
+        platform: "web",
+        text: "3+ years architecting scalable Angular (v8–v22), React.js & Next.js web applications with clean modular structures",
+      },
+      {
+        platform: "web",
+        text: "Built enterprise dashboards & high-density data grids with Angular Material, DevExtreme, PrimeNG, Tailwind CSS & Bootstrap",
+      },
+      {
+        platform: "web",
+        text: "Crafted cinematic scroll & 3D interactive web visuals using Lenis Smooth Scroll, GSAP, Three.js & React Three Fiber (Fiber.js)",
+      },
+      {
+        platform: "web",
+        text: "Integrated multi-layer Mapbox geospatial maps, interactive canvas editors, and real-time reactive streams",
+      },
+      {
+        platform: "mobile",
+        text: "Developed responsive cross-platform mobile applications with Ionic and React Native sharing clean TypeScript logic",
+      },
+      {
+        platform: "mobile",
+        text: "Optimized touch gestures, offline-resilient UI states, and native-feeling navigation flows for iOS and Android",
+      },
+    ],
+    skills: [
+      { name: "Angular (v8–v22)", platform: "web" },
+      { name: "React.js", platform: "web" },
+      { name: "Next.js", platform: "web" },
+      { name: "Tailwind CSS", platform: "web" },
+      { name: "Bootstrap", platform: "web" },
+      { name: "Angular Material", platform: "web" },
+      { name: "DevExtreme", platform: "web" },
+      { name: "PrimeNG", platform: "web" },
+      { name: "Lenis", platform: "web" },
+      { name: "GSAP", platform: "web" },
+      { name: "Fiber.js", platform: "web" },
+      { name: "Three.js", platform: "web" },
+      { name: "Mapbox", platform: "web" },
+      { name: "Ionic", platform: "mobile" },
+      { name: "React Native", platform: "mobile" },
+    ],
+  },
+  {
+    id: "backend",
+    label: "Backend",
+    heading: "Backend & Distributed Systems",
+    description:
+      "Designing resilient APIs, event-driven message pipelines, and multi-core Node.js services built to scale cleanly without 2 AM firefighting.",
+    points: [
+      {
+        text: "Architected modular RESTful APIs and real-time backend services using Node.js, NestJS, Express.js, and Sails.js",
+      },
+      {
+        text: "Implemented event-driven messaging and asynchronous streaming pipelines with Apache Kafka for decoupled services",
+      },
+      {
+        text: "Scaled Node.js throughput across multi-core servers using Node.js Cluster workers and clean process management",
+      },
+      {
+        text: "Engineered secure authentication, Stripe payment webhooks, and low-latency WebSocket real-time synchronization",
+      },
+      {
+        text: "Enforced strict validation, clean service layering, and reliable error recovery for production workloads",
+      },
+    ],
+    skills: [
+      { name: "Node.js" },
+      { name: "NestJS" },
+      { name: "Express.js" },
+      { name: "Sails.js" },
+      { name: "Apache Kafka" },
+      { name: "Node.js Cluster" },
+      { name: "RESTful APIs" },
+      { name: "WebSockets" },
+    ],
+  },
+  {
+    id: "database",
+    label: "Database",
+    heading: "Database & Caching Layer",
+    description:
+      "Structuring fast, reliable data storage and in-memory caching layers tuned for high-read real-time applications.",
+    points: [
+      {
+        text: "Designed flexible document schemas, aggregation pipelines, and indexed collections in MongoDB for production scale",
+      },
+      {
+        text: "Implemented Redis caching, session storage, and pub/sub state synchronization to slash API response latency",
+      },
+      {
+        text: "Optimized query performance, pagination patterns, and data consistency across high-traffic dashboards",
+      },
+      {
+        text: "Paired clean ODM/ORM patterns (Prisma & Mongoose) with strict TypeScript data contracts",
+      },
+    ],
+    skills: [
+      { name: "MongoDB" },
+      { name: "Redis" },
+      { name: "Indexing & Aggregations" },
+      { name: "In-Memory Caching" },
+      { name: "Prisma ORM" },
+    ],
+  },
+  {
+    id: "devops",
+    label: "DevOps",
+    heading: "DevOps & Cloud Infrastructure",
+    description:
+      "Automating CI/CD pipelines, containerized deployments, reverse proxying, and load-balanced cloud servers on AWS.",
+    points: [
+      {
+        text: "Automated build, test, and zero-downtime deployment workflows using GitHub Actions CI/CD pipelines",
+      },
+      {
+        text: "Provisioned and managed cloud infrastructure on AWS EC2 compute instances and AWS S3 object storage",
+      },
+      {
+        text: "Configured Nginx reverse proxies, SSL termination, and Load Balancers to distribute traffic cleanly across instances",
+      },
+      {
+        text: "Containerized full-stack applications with Docker and orchestrated resilient Node.js processes using PM2",
+      },
+      {
+        text: "Focused on predictable deployments, uptime monitoring, and reproducible production environments",
+      },
+    ],
+    skills: [
+      { name: "GitHub Actions" },
+      { name: "AWS EC2" },
+      { name: "AWS S3" },
+      { name: "Nginx" },
+      { name: "PM2" },
+      { name: "Load Balancer" },
+      { name: "Docker" },
+    ],
+  },
+  {
+    id: "ai",
+    label: "AI & Others",
+    heading: "AI Agents, NLP & Automation",
+    description:
+      "Shipping applied AI features in real products — from voice-controlled shopping carts to RAG retrieval pipelines and automated workflows.",
+    points: [
+      {
+        text: "Implemented end-to-end AI Agents and NLP pipelines enabling hands-free voice commands to automatically add orders directly into the shopping cart",
+      },
+      {
+        text: "Built Retrieval-Augmented Generation (RAG) systems connecting structured knowledge bases with context-aware LLM responses",
+      },
+      {
+        text: "Engineered intelligent multi-step automation workflows and webhook integrations using n8n",
+      },
+      {
+        text: "Integrated open-source models and inference pipelines via Hugging Face for specialized NLP and classification tasks",
+      },
+      {
+        text: "Delivered code generation libraries and intelligent developer tools bridging modern web UIs with AI backends",
+      },
+    ],
+    skills: [
+      { name: "AI Agents" },
+      { name: "NLP" },
+      { name: "Voice-to-Cart Control" },
+      { name: "RAG Systems" },
+      { name: "n8n Automation" },
+      { name: "Hugging Face" },
+      { name: "Code Generation" },
+    ],
+  },
+];
+
+const FRONTEND_TABS: { id: FrontendTab; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "web", label: "Web" },
+  { id: "mobile", label: "Mobile" },
+];
+
+export function AboutBentoSection({
+  onExplore,
+  inModal = false,
+}: AboutBentoSectionProps) {
+  void onExplore;
+
+  const [activeCategory, setActiveCategory] = useState<CategoryId>("frontend");
+  const [frontendTab, setFrontendTab] = useState<FrontendTab>("all");
+  const [viewMode, setViewMode] = useState<"points" | "skills">("points");
+
+  const current =
+    CATEGORIES.find((cat) => cat.id === activeCategory) ?? CATEGORIES[0];
+
+  const isFrontend = current.id === "frontend";
+  const isSkillsMode = viewMode === "skills";
+
+  const visiblePoints = isFrontend
+    ? current.points.filter(
+        (p) => frontendTab === "all" || p.platform === frontendTab
+      )
+    : current.points;
+
+  const visibleSkills = isFrontend
+    ? current.skills.filter(
+        (s) => frontendTab === "all" || s.platform === frontendTab
+      )
+    : current.skills;
+
+  const handleCategoryChange = (id: CategoryId) => {
+    setActiveCategory(id);
+    if (id !== "frontend") {
+      setFrontendTab("all");
+    }
+  };
+
   return (
     <section
-      id="about"
+      id={inModal ? undefined : "about"}
       aria-label="About Nisar Ahmed"
-      className="relative z-10 w-full bg-[#DCDCDC] text-[#0D0D0D] py-20 sm:py-28"
+      className={`relative z-10 w-full bg-[#DCDCDC] text-[#0D0D0D] ${
+        inModal
+          ? "py-8 sm:py-10 px-4 sm:px-6 md:px-8"
+          : "py-20 sm:py-28 px-4 sm:px-8 md:px-12"
+      }`}
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 md:px-12">
-        {/* 4-Card Asymmetric Editorial Bento Grid matching reference layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-        {/* ============================================================
-            CARD 1 (LEFT FULL-HEIGHT SPAN): Visual Inset + Bio + Black Pill CTA
-           ============================================================ */}
-        <motion.article
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-4 lg:row-span-2 flex flex-col justify-between rounded-[26px] bg-[#DCDCDC] p-5 sm:p-6 border border-[#0D0D0D]/15 shadow-[0_14px_34px_rgba(13,13,13,0.07)] transition-transform duration-300 hover:-translate-y-1"
-        >
-          {/* Top White/Light Visual Frame */}
-          <div className="h-56 sm:h-64 w-full">
-            <CraftArchitectureVisual />
-          </div>
+      {/* Scroll-Animated Brush-Script ABOUT ME Heading */}
+      <motion.div
+        initial={inModal ? { opacity: 0, y: 20 } : false}
+        animate={inModal ? { opacity: 1, y: 0 } : undefined}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="mx-auto mb-8 sm:mb-10 w-full max-w-6xl"
+      >
+        <AboutHeadingSvg autoPlay={inModal} />
+      </motion.div>
 
-          {/* Crisp Editorial Copy */}
-          <div className="mt-6">
-            <p className="font-sans text-lg sm:text-[21px] font-medium leading-[1.34] tracking-[-0.02em] text-[#0D0D0D]">
-              Engineered with clean architecture to deliver fast, scalable apps
-              and zero 2 AM firefighting.
-            </p>
+      {/* Wide Dual-Panel Card Container */}
+      <motion.div
+        initial={inModal ? { opacity: 0, y: 36, scale: 0.985 } : false}
+        animate={inModal ? { opacity: 1, y: 0, scale: 1 } : undefined}
+        transition={{ duration: 0.56, delay: inModal ? 0.38 : 0, ease: [0.16, 1, 0.3, 1] }}
+        className="mx-auto w-full max-w-[1320px]"
+      >
+        <div className="rounded-[38px] bg-[#E8E8E8] p-3.5 sm:p-5 border-[8px] sm:border-[12px] border-[#F6F6F6] shadow-[0_28px_70px_rgba(13,13,13,0.10)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch min-h-[500px] sm:min-h-[540px]">
+            {/* ============================================================
+                LEFT PANEL: Two-Tone Heading + Category Pills Only
+               ============================================================ */}
+            <div className="lg:col-span-5 flex flex-col justify-between rounded-[24px] bg-[#E8E8E8] border border-[#0D0D0D]/8 p-8 sm:p-11 md:p-12">
+              <div>
+                <h2 className="font-sans text-[26px] sm:text-[32px] md:text-[34px] font-medium leading-[1.18] tracking-[-0.03em]">
+                  <span className="block text-[#9A9A9A]">
+                    Shaped by Clean Code,
+                  </span>
+                  <span className="block text-[#141414]">
+                    Driven by Architecture
+                  </span>
+                </h2>
 
-            {/* Exact Reference Pill CTA (Black pill + circular white right arrow) */}
-            <button
-              type="button"
-              onClick={() => onExplore?.("projects")}
-              className="group mt-6 inline-flex items-center gap-3.5 rounded-full bg-[#0D0D0D] pl-5 pr-2 py-2 text-xs font-medium tracking-[0.04em] text-[#DCDCDC] hover:bg-[#DC4C3A] transition-colors cursor-pointer"
+                <p className="mt-5 max-w-sm font-sans text-sm sm:text-[15px] leading-[1.6] text-[#6E6E6E]">
+                  3+ years engineering responsive, scalable web &amp; mobile
+                  applications. Choose a domain to inspect highlights or toggle
+                  skills.
+                </p>
+
+                {/* Clean Domain Category Badges */}
+                <div className="mt-9 flex flex-wrap gap-2.5 sm:gap-3">
+                  {CATEGORIES.map((cat) => {
+                    const isSelected = cat.id === current.id;
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => handleCategoryChange(cat.id)}
+                        className={`rounded-full px-5 py-2.5 font-sans text-xs sm:text-[14px] font-medium transition-all duration-200 cursor-pointer ${
+                          isSelected
+                            ? "bg-[#141414] text-[#F5F5F5] shadow-[0_6px_16px_rgba(13,13,13,0.22)] ring-2 ring-[#DC4C3A]/60"
+                            : "bg-[#F7F7F7] text-[#333333] border border-[#0D0D0D]/8 shadow-[0_2px_6px_rgba(13,13,13,0.06),inset_0_1px_0_rgba(255,255,255,0.95)] hover:bg-white hover:text-[#0D0D0D]"
+                        }`}
+                      >
+                        {cat.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* ============================================================
+                RIGHT PANEL: Smooth BG Switch (#0D0D0D Points <-> #DC4C3A Skills)
+                + Top-Right Toggle Button + Frontend Tabs + Hidden Scroll Points
+               ============================================================ */}
+            <motion.div
+              animate={{
+                backgroundColor: isSkillsMode ? "#DC4C3A" : "#121212",
+              }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7 relative flex flex-col justify-between overflow-hidden rounded-[24px] p-8 sm:p-11 md:p-12 shadow-[0_22px_54px_rgba(13,13,13,0.30)]"
             >
-              <span>Explore Work</span>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F5F3] text-[#0D0D0D] transition-transform duration-300 group-hover:translate-x-0.5">
-                <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-            </button>
-          </div>
-        </motion.article>
+              {/* Subtle top sheen only in dark mode */}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                  isSkillsMode ? "opacity-0" : "opacity-100"
+                }`}
+                style={{
+                  background:
+                    "linear-gradient(155deg, rgba(255,255,255,0.07) 0%, transparent 45%, rgba(0,0,0,0.35) 100%)",
+                }}
+              />
 
-        {/* ============================================================
-            CARD 2 (TOP MIDDLE): Top Visual Bleed + Two-Tone Black/Grey Text
-           ============================================================ */}
-        <motion.article
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-4 flex flex-col justify-between overflow-hidden rounded-[26px] bg-[#DCDCDC] border border-[#0D0D0D]/15 shadow-[0_14px_34px_rgba(13,13,13,0.07)] transition-transform duration-300 hover:-translate-y-1"
-        >
-          <CollaborationBannerVisual />
+              {/* Top Row: Heading (Left) + Theme Orange/Black Toggle Button (Top-Right Corner) */}
+              <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
+                <div className="min-w-0 flex-1">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={`${current.id}-head`}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <h3
+                        className={`font-sans text-2xl sm:text-[32px] font-semibold tracking-[-0.025em] leading-tight transition-colors duration-300 ${
+                          isSkillsMode ? "text-[#0D0D0D]" : "text-[#F2F2F2]"
+                        }`}
+                      >
+                        {current.heading}
+                      </h3>
+                      <p
+                        className={`mt-2.5 max-w-lg font-sans text-sm sm:text-[15px] leading-[1.6] transition-colors duration-300 ${
+                          isSkillsMode ? "text-[#0D0D0D]/80" : "text-[#9E9E9E]"
+                        }`}
+                      >
+                        {current.description}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
 
-          <div className="p-5 sm:p-6">
-            <p className="font-sans text-lg sm:text-[20px] font-medium leading-[1.32] tracking-[-0.02em]">
-              <span className="text-[#0D0D0D]">Trusted across </span>
-              <span className="text-[#8B8B8B]">
-                AI-driven studios, AgTech platforms &amp; full-stack product teams.
-              </span>
-            </p>
-          </div>
-        </motion.article>
-
-        {/* ============================================================
-            CARD 3 (TOP RIGHT): Big Percentage Stat Left + Crowned Sculpture Right
-           ============================================================ */}
-        <motion.article
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-4 relative flex items-end justify-between overflow-hidden rounded-[26px] bg-[#DCDCDC] p-5 sm:p-6 min-h-[240px] border border-[#0D0D0D]/15 shadow-[0_14px_34px_rgba(13,13,13,0.07)] transition-transform duration-300 hover:-translate-y-1"
-        >
-          <div className="relative z-10 max-w-[58%] pb-1">
-            <p className="font-sans text-5xl sm:text-6xl font-semibold tracking-[-0.04em] leading-none text-[#0D0D0D]">
-              98%
-            </p>
-            <p className="mt-2 font-sans text-xs sm:text-[13px] leading-snug text-[#838383]">
-              Web Dev Test Distinction at DIC · Math Cup &amp; Medals.
-            </p>
-          </div>
-
-          <div className="relative z-10 -mr-2 -mb-4 shrink-0">
-            <CrownedChessSculpture />
-          </div>
-        </motion.article>
-
-        {/* ============================================================
-            CARD 4 (BOTTOM RIGHT WIDE — spans 8 cols): Two-Tone Statement + Portrait Right
-           ============================================================ */}
-        <motion.article
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-8 relative flex flex-col sm:flex-row items-start sm:items-end justify-between overflow-hidden rounded-[26px] bg-[#DCDCDC] min-h-[260px] sm:min-h-[280px] border border-[#0D0D0D]/15 shadow-[0_14px_34px_rgba(13,13,13,0.07)] transition-transform duration-300 hover:-translate-y-1"
-        >
-          {/* Left Editorial Statement + Compact Education/Interests Pills */}
-          <div className="relative z-10 flex flex-col justify-between p-6 sm:p-7 sm:max-w-[60%] h-full gap-5">
-            <div className="flex flex-wrap gap-1.5">
-              {PORTFOLIO_PROFILE.interests.map((interest) => (
-                <span
-                  key={interest}
-                  className="rounded-full bg-[#0D0D0D]/[0.06] border border-[#0D0D0D]/10 px-2.5 py-0.5 font-[family-name:var(--font-jetbrains-mono)] text-[9.5px] text-[#0D0D0D]/75"
+                {/* Top-Right Corner Toggle Button: Show Skills (#DC4C3A) <-> Show Points (#0D0D0D) */}
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() =>
+                    setViewMode((prev) =>
+                      prev === "points" ? "skills" : "points"
+                    )
+                  }
+                  className={`shrink-0 inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2.5 font-[family-name:var(--font-jetbrains-mono)] text-[11px] font-semibold tracking-[0.12em] uppercase shadow-lg transition-colors duration-300 cursor-pointer ${
+                    isSkillsMode
+                      ? "bg-[#0D0D0D] text-[#DCDCDC] hover:bg-[#1E1E1E]"
+                      : "bg-[#DC4C3A] text-[#DCDCDC] hover:bg-[#e55947]"
+                  }`}
                 >
-                  {interest}
-                </span>
-              ))}
-            </div>
+                  {isSkillsMode ? (
+                    <>
+                      <ListChecks className="h-3.5 w-3.5 text-[#DC4C3A]" />
+                      <span>Show Points</span>
+                    </>
+                  ) : (
+                    <>
+                      <Layers className="h-3.5 w-3.5" />
+                      <span>Show Skills</span>
+                    </>
+                  )}
+                </motion.button>
+              </div>
 
-            <div>
-              <p className="font-sans text-xl sm:text-2xl md:text-[26px] font-medium leading-[1.28] tracking-[-0.025em]">
-                <span className="text-[#0D0D0D]">
-                  Transforms complex ideas into{" "}
-                </span>
-                <span className="text-[#8B8B8B]">
-                  responsive interfaces, real-time APIs &amp; AI-powered tools.
-                </span>
-              </p>
+              {/* Frontend Sub-Tabs: All | Web | Mobile (shown whenever Frontend is selected) */}
+              <AnimatePresence initial={false}>
+                {isFrontend && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.22 }}
+                    className="relative z-10 mt-6 overflow-hidden"
+                  >
+                    <div
+                      className={`inline-flex items-center gap-1 rounded-full p-1 border transition-colors duration-300 ${
+                        isSkillsMode
+                          ? "bg-[#0D0D0D]/14 border-[#0D0D0D]/18"
+                          : "bg-[#DCDCDC]/[0.07] border-[#DCDCDC]/12"
+                      }`}
+                    >
+                      {FRONTEND_TABS.map((tab) => {
+                        const activeTab = frontendTab === tab.id;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            onClick={() => setFrontendTab(tab.id)}
+                            className={`relative rounded-full px-4 py-1.5 font-[family-name:var(--font-roboto-mono)] text-[11px] font-medium tracking-[0.12em] uppercase transition-colors cursor-pointer ${
+                              activeTab
+                                ? isSkillsMode
+                                  ? "text-[#DCDCDC]"
+                                  : "text-[#0D0D0D]"
+                                : isSkillsMode
+                                ? "text-[#0D0D0D]/80 hover:text-[#0D0D0D]"
+                                : "text-[#DCDCDC]/65 hover:text-[#DCDCDC]"
+                            }`}
+                          >
+                            {activeTab && (
+                              <motion.span
+                                layoutId="frontend-subtab-pill"
+                                transition={{
+                                  type: "spring",
+                                  stiffness: 380,
+                                  damping: 30,
+                                }}
+                                className={`absolute inset-0 rounded-full ${
+                                  isSkillsMode ? "bg-[#0D0D0D]" : "bg-[#DCDCDC]"
+                                }`}
+                              />
+                            )}
+                            <span className="relative z-10">{tab.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-              <p className="mt-3 font-[family-name:var(--font-roboto-mono)] text-[10px] tracking-[0.14em] uppercase text-[#0D0D0D]/55">
-                DIC Diploma (DIT) · Mehran College (Pre-Eng) · English &amp; Urdu
-              </p>
-            </div>
+              {/* Animated Content Area: Points List (Hidden Scroll) <-> Skills Badges */}
+              <div
+                className={`relative z-10 mt-6 flex-1 border-t pt-6 transition-colors duration-300 ${
+                  isSkillsMode ? "border-[#0D0D0D]/20" : "border-[#DCDCDC]/12"
+                }`}
+              >
+                <AnimatePresence mode="wait">
+                  {viewMode === "points" ? (
+                    <motion.ul
+                      key={`points-${current.id}-${frontendTab}`}
+                      data-lenis-prevent
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -14 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="max-h-[260px] sm:max-h-[285px] overflow-y-auto no-scrollbar space-y-3.5 pr-1"
+                    >
+                      {visiblePoints.map((pt, idx) => (
+                        <motion.li
+                          key={`${current.id}-pt-${idx}`}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{
+                            duration: 0.25,
+                            delay: idx * 0.045,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="flex items-start gap-3 font-sans text-sm sm:text-[15px] leading-relaxed text-[#DCDCDC]/85"
+                        >
+                          <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#DC4C3A] shrink-0" />
+                          <span>{pt.text}</span>
+                        </motion.li>
+                      ))}
+                    </motion.ul>
+                  ) : (
+                    <motion.div
+                      key={`skills-${current.id}-${frontendTab}`}
+                      data-lenis-prevent
+                      initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96, y: -12 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="max-h-[260px] sm:max-h-[285px] overflow-y-auto no-scrollbar flex flex-wrap content-start gap-2.5 sm:gap-3"
+                    >
+                      {visibleSkills.map((skill, idx) => (
+                        <motion.span
+                          key={skill.name}
+                          initial={{ opacity: 0, scale: 0.84, y: 10 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 260,
+                            damping: 20,
+                            delay: idx * 0.03,
+                          }}
+                          className="inline-flex items-center gap-2.5 rounded-full bg-[#0D0D0D] pl-3.5 pr-4 sm:pl-4 sm:pr-5 py-2 font-[family-name:var(--font-jetbrains-mono)] text-xs sm:text-[13px] font-medium text-[#DCDCDC] shadow-[0_6px_18px_rgba(13,13,13,0.22)] border border-[#0D0D0D]"
+                        >
+                          <SkillIcon
+                            name={skill.name}
+                            className="h-4 w-4 shrink-0 text-[#DC4C3A]"
+                          />
+                          <span>{skill.name}</span>
+                        </motion.span>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
           </div>
-
-          {/* Right Side Seamless Portrait Bleed on exact #DCDCDC match */}
-          <div className="relative sm:absolute sm:right-0 sm:bottom-0 sm:top-0 w-full sm:w-[42%] h-56 sm:h-full overflow-hidden bg-[#DCDCDC] pointer-events-none select-none">
-            <Image
-              src="/Gemini_Generated_Image_9b743a90f83523c7.jpeg"
-              alt="Nisar Ahmed Profile"
-              fill
-              sizes="(max-width: 640px) 100vw, 320px"
-              className="object-cover object-right"
-            />
-            <div
-              aria-hidden="true"
-              className="hidden sm:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#DCDCDC] to-transparent"
-            />
-          </div>
-        </motion.article>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

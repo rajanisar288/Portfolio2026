@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  ExternalLink,
   Github,
   Linkedin,
   Mail,
@@ -14,10 +13,11 @@ import {
 } from "lucide-react";
 import {
   PORTFOLIO_PROFILE,
-  SELECTED_PROJECTS,
   SKILL_GROUPS,
   SOCIAL_LINKS,
 } from "@/data/portfolio";
+import { ProjectsBentoGrid } from "./ProjectsBentoGrid";
+import { SkillIcon } from "./SkillIcon";
 
 export function PortfolioSections() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -32,132 +32,8 @@ export function PortfolioSections() {
 
   return (
     <div className="relative z-10 w-full bg-[#DCDCDC] text-[#0D0D0D]">
-      {/* SECTION 03: SELECTED PROJECTS & GITHUB */}
-      <section
-        id="projects"
-        data-nav-section="projects"
-        className="mx-auto max-w-6xl px-5 sm:px-8 md:px-12 py-20 sm:py-24"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0D0D0D]/15 pb-4 font-[family-name:var(--font-roboto-mono)] text-[11px] tracking-[0.2em] uppercase">
-          <span className="text-[#DC4C3A] font-semibold">03 / PROJECTS</span>
-          <span className="text-[#0D0D0D]/60">
-            {PORTFOLIO_PROFILE.githubStats.publicRepos} PUBLIC REPOS ON GITHUB
-          </span>
-        </div>
-
-        <div className="mt-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <h2 className="font-sans text-4xl sm:text-5xl font-bold tracking-[-0.035em] text-[#0D0D0D]">
-            Selected Works
-          </h2>
-          <a
-            href="https://github.com/rajanisar288"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 font-[family-name:var(--font-jetbrains-mono)] text-xs uppercase tracking-[0.14em] text-[#DC4C3A] hover:underline"
-          >
-            <Github className="h-4 w-4" />
-            <span>github.com/rajanisar288</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {SELECTED_PROJECTS.map((project, idx) => (
-            <article
-              key={project.id}
-              className="group flex flex-col justify-between rounded-2xl border border-[#0D0D0D]/15 bg-[#E6E6E4]/85 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#DC4C3A]"
-            >
-              <div>
-                <div className="flex items-center justify-between font-[family-name:var(--font-roboto-mono)] text-[10px] tracking-[0.18em] uppercase">
-                  <span className="text-[#DC4C3A] font-semibold">
-                    0{idx + 1} · {project.year}
-                  </span>
-                  <span className="text-[#0D0D0D]/55">{project.language}</span>
-                </div>
-
-                <h3 className="mt-3 font-sans text-2xl font-bold tracking-[-0.02em] text-[#0D0D0D] group-hover:text-[#DC4C3A] transition-colors">
-                  {project.title}
-                </h3>
-
-                <p className="mt-1 font-[family-name:var(--font-jetbrains-mono)] text-[11px] text-[#0D0D0D]/55">
-                  {project.category}
-                </p>
-
-                <p className="mt-4 text-sm leading-relaxed text-[#0D0D0D]/80">
-                  {project.description}
-                </p>
-              </div>
-
-              <div className="mt-6 border-t border-[#0D0D0D]/12 pt-4">
-                <div className="mb-4 flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded bg-[#0D0D0D]/[0.07] px-2 py-0.5 font-[family-name:var(--font-jetbrains-mono)] text-[10px] text-[#0D0D0D]/80"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 font-[family-name:var(--font-roboto-mono)] text-[11px] font-medium uppercase tracking-[0.12em] text-[#0D0D0D] hover:text-[#DC4C3A] transition-colors"
-                  >
-                    <Github className="h-3.5 w-3.5" />
-                    <span>Source</span>
-                  </a>
-
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#DC4C3A] px-3 py-1 font-[family-name:var(--font-roboto-mono)] text-[10px] font-medium uppercase tracking-[0.14em] text-[#DCDCDC] hover:bg-[#0D0D0D] transition-colors"
-                    >
-                      <span>Live Demo</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
-
-          {/* Full GitHub Archive Card */}
-          <a
-            href="https://github.com/rajanisar288"
-            target="_blank"
-            rel="noreferrer"
-            className="group flex flex-col justify-between rounded-2xl bg-[#DC4C3A] p-6 text-[#DCDCDC] transition-transform duration-300 hover:-translate-y-1"
-          >
-            <div className="flex items-center justify-between font-[family-name:var(--font-roboto-mono)] text-[10px] tracking-[0.2em] uppercase text-[#DCDCDC]/80">
-              <span>ARCHIVE</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </div>
-
-            <div className="my-8">
-              <p className="font-sans text-4xl font-bold tracking-tight text-[#DCDCDC]">
-                48+
-              </p>
-              <p className="mt-1 font-sans text-xl font-semibold text-[#DCDCDC]">
-                Public Repositories
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#DCDCDC]/85">
-                Explore experiments, backend APIs, Angular &amp; Next.js architectures directly on GitHub.
-              </p>
-            </div>
-
-            <span className="inline-flex items-center gap-2 font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.14em] text-[#DCDCDC]">
-              <Github className="h-4 w-4" />
-              <span>@rajanisar288</span>
-            </span>
-          </a>
-        </div>
-      </section>
+      {/* SECTION 03: PROJECTS (6-Card Glassmorphic Studio Grid with Detail Modal) */}
+      <ProjectsBentoGrid />
 
       {/* SECTION 04: SKILLS & TECHNICAL ARSENAL */}
       <section
@@ -198,9 +74,13 @@ export function PortfolioSections() {
                 {group.items.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-lg border border-[#0D0D0D]/15 bg-[#DCDCDC] px-3 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-xs text-[#0D0D0D] hover:border-[#DC4C3A] hover:bg-[#DC4C3A] hover:text-[#DCDCDC] transition-colors"
+                    className="group/pill inline-flex items-center gap-2 rounded-lg border border-[#0D0D0D]/15 bg-[#DCDCDC] px-3 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-xs text-[#0D0D0D] hover:border-[#DC4C3A] hover:bg-[#DC4C3A] hover:text-[#DCDCDC] transition-colors"
                   >
-                    {skill}
+                    <SkillIcon
+                      name={skill}
+                      className="h-3.5 w-3.5 shrink-0 text-[#DC4C3A] group-hover/pill:text-[#DCDCDC] transition-colors"
+                    />
+                    <span>{skill}</span>
                   </span>
                 ))}
               </div>
